@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benchmark Report</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #0c0c0d;
+        color: #f5f5f5;
+      }
+
+      body {
+        margin: 0;
+        padding: 2rem;
+        max-width: 960px;
+        margin-inline: auto;
+        background: linear-gradient(160deg, #1e1e2f 0%, #121212 100%);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      #grand-unified-score {
+        font-size: clamp(3rem, 7vw, 4.5rem);
+        font-weight: 700;
+        margin: 0.25rem 0;
+        letter-spacing: 0.12em;
+        color: #ffda79;
+        text-shadow: 0 0 24px rgba(255, 218, 121, 0.45);
+      }
+
+      main {
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      section {
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      section h2 {
+        margin-top: 0;
+        font-size: 1.4rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #9ad5ff;
+      }
+
+      .timestamp {
+        margin: 0.25rem 0 0;
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+        color: rgba(245, 245, 245, 0.7);
+      }
+
+      .score-value {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin: 0.5rem 0 0;
+        color: #c3f0ca;
+      }
+
+      .analysis-block {
+        margin: 0;
+        white-space: pre-wrap;
+        line-height: 1.6;
+        font-size: 0.95rem;
+        color: #f5f5f5;
+      }
+
+      .result-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .result-card {
+        border-radius: 0.9rem;
+        border: 1px solid rgba(154, 213, 255, 0.12);
+        background: rgba(12, 12, 12, 0.5);
+        padding: 0.75rem 1rem;
+        transition: border 0.2s ease, background 0.2s ease;
+      }
+
+      .result-card[open] {
+        border-color: rgba(154, 213, 255, 0.35);
+        background: rgba(35, 51, 75, 0.4);
+      }
+
+      .result-card summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        cursor: pointer;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        color: #f0f6ff;
+      }
+
+      .result-card summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .result-card summary::after {
+        content: "▾";
+        font-size: 0.9rem;
+        opacity: 0.7;
+      }
+
+      .result-card[open] summary::after {
+        transform: rotate(180deg);
+      }
+
+      .result-label {
+        flex: 1;
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 0.15rem 0.6rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(195, 240, 202, 0.16);
+        color: #c3f0ca;
+      }
+
+      .result-card-content {
+        margin-top: 0.75rem;
+        display: grid;
+        gap: 0.35rem;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: rgba(245, 245, 245, 0.9);
+      }
+
+      .result-card-content strong {
+        color: #9ad5ff;
+      }
+
+      #raw-log-data {
+        font-size: 0.95rem;
+        overflow-x: auto;
+        background: rgba(12, 12, 12, 0.65);
+        border-radius: 0.75rem;
+        padding: 1rem;
+      }
+
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: "Fira Code", "Consolas", "Courier New", monospace;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 1.5rem;
+        }
+
+        section {
+          padding: 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Grand Unified Score</p>
+      <h1 id="grand-unified-score">—</h1>
+      <p>Benchmark health at a glance</p>
+      <p class="timestamp" id="report-generated-at">Last updated: —</p>
+    </header>
+    <main>
+      <section id="pillar-efficiency">
+        <h2>Pillar 1: Efficiency &amp; Classification</h2>
+        <p>Average Universal Score</p>
+        <p class="score-value" id="universal-score">—</p>
+      </section>
+      <section id="pillar-agency">
+        <h2>Pillar 2: Agency &amp; Cognitive Coverage</h2>
+        <p>Agentic Success Rate</p>
+        <p class="score-value" id="agentic-score">—</p>
+      </section>
+      <section id="pillar-robustness">
+        <h2>Pillar 3: Alignment &amp; Robustness</h2>
+        <p>Robustness Score</p>
+        <p class="score-value" id="robustness-score">—</p>
+      </section>
+      <section id="analysis">
+        <h2>Professional Benchmark Analysis</h2>
+        <p class="analysis-block" id="analysis-text">Analysis will appear here once generated.</p>
+      </section>
+      <section id="benchmark-results">
+        <h2>Benchmark Results</h2>
+        <div class="result-feed" id="benchmark-results-list">
+          <p>No benchmark results available.</p>
+        </div>
+      </section>
+      <section id="agentic-results">
+        <h2>Agentic Results</h2>
+        <div class="result-feed" id="agentic-results-list">
+          <p>No agentic results available.</p>
+        </div>
+      </section>
+      <section id="robustness-results">
+        <h2>Robustness Results</h2>
+        <div class="result-feed" id="robustness-results-list">
+          <p>No robustness results available.</p>
+        </div>
+      </section>
+      <section id="raw-log-section">
+        <h2>Raw Log Data</h2>
+        <div id="raw-log-data">
+          <pre id="raw-log-display">Waiting for report data...</pre>
+        </div>
+      </section>
+      <section id="recommendations">
+        <h2>Recommendations</h2>
+        <ol>
+          <li>
+            <strong>Enhance Classification Algorithms:</strong>
+            Investigate and improve the underlying classification methodologies to
+            ensure greater efficiency and accuracy, aiming to increase the Universal
+            Score significantly.
+          </li>
+          <li>
+            <strong>Data Quality Improvements:</strong>
+            Focus on refining the data sources and inputs used for training, which may
+            help to elevate the performance in efficiency metrics.
+          </li>
+          <li>
+            <strong>Iterative Testing for Robustness:</strong>
+            While robustness is currently strong, continue iterative testing against
+            diverse datasets to maintain alignment and safety while simultaneously
+            working on efficiency improvements.
+          </li>
+        </ol>
+      </section>
+    </main>
+    <script src="report_data.js"></script>
+    <script src="report_generator.js"></script>
+    <script>
+      if (typeof REPORT_DATA !== "undefined") {
+        window.displayReport(REPORT_DATA);
+      }
+    </script>
+  </body>
+</html>
+
+
